@@ -1,0 +1,59 @@
+{
+    "version": "8.1.38",
+    "description": "Wrap Gemini CLI, Antigravity, ChatGPT Codex, Claude Code, Grok Build as an OpenAI/Gemini/Claude/Codex compatible API service.",
+    "homepage": "https://help.router-for.me",
+    "license": "MIT",
+    "notes": [
+        "cli-proxy-api shim uses \"$persist_dir\\config.yaml\" as the default config file.",
+        "To use a different config file, run: \"$dir\\cli-proxy-api.exe\" --config <NEW_CONFIG_FILE>",
+        "For forced updates while running, ensure 'scoop config ignore_running_processes true' is set."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.38/CLIProxyAPI_8.1.38_windows_amd64.zip",
+            "hash": "0567b44f3f78d4b64ffbe5cd764a1a4af10e99065fedbb9f1ac5c29a3bc312a3"
+        },
+        "arm64": {
+            "url": "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.38/CLIProxyAPI_8.1.38_windows_aarch64.zip",
+            "hash": "83e52c5847803cfd06a87b484daff85c9d8b72c72854649e079101b75bdb2a4c"
+        }
+    },
+    "pre_install": [
+        "if (-not (Test-Path -Path \"$persist_dir\\config.yaml\")) {",
+        "    Copy-Item -Path \"$dir\\config.example.yaml\" -Destination \"$dir\\config.yaml\"",
+        "}"
+    ],
+    "bin": [
+        [
+            "cli-proxy-api.exe",
+            "cli-proxy-api",
+            "--config \"$persist_dir\\config.yaml\""
+        ]
+    ],
+    "persist": "config.yaml",
+    "post_install": [
+        "if (-not (get_config IGNORE_RUNNING_PROCESSES)) {",
+        "    warn \"Tip: Run 'scoop config ignore_running_processes true' to allow forced updates while $app is running.\"",
+        "}"
+    ],
+    "pre_uninstall": [
+        "$stopScript = if ($bucket) { \"$bucketsdir\\$bucket\\scripts\\stop-app.ps1\" } elseif ($install.url -and (Test-Path $install.url)) { Join-Path (Split-Path (Split-Path $install.url -Parent) -Parent) 'scripts\\stop-app.ps1' }",
+        "if ($stopScript -and (Test-Path $stopScript)) { & $stopScript -AppDir (Split-Path $dir -Parent) -AppName $app }"
+    ],
+    "checkver": {
+        "github": "https://github.com/router-for-me/CLIProxyAPI"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/router-for-me/CLIProxyAPI/releases/download/v$version/CLIProxyAPI_$version_windows_amd64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/router-for-me/CLIProxyAPI/releases/download/v$version/CLIProxyAPI_$version_windows_aarch64.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/checksums.txt"
+        }
+    }
+}

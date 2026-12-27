@@ -1,0 +1,34 @@
+{
+    "version": "3.0.0",
+    "description": "Command-line interface for removing image backgrounds with remove.bg.",
+    "homepage": "https://github.com/remove-bg/remove-bg-cli",
+    "license": "MIT",
+    "notes": [
+        "Set REMOVE_BG_API_KEY or pass --api-key <KEY> when running 'removebg'.",
+        "For forced updates while running, ensure 'scoop config ignore_running_processes true' is set."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/remove-bg/remove-bg-cli/releases/download/3.0.0/removebg_cli_v3.0.0_windows.zip",
+            "hash": "93184b6e20c84aa8d1f9e720259de60bfdc2e623afc6f7ca015f590b8262883c"
+        }
+    },
+    "bin": "removebg.exe",
+    "post_install": [
+        "if (-not (get_config IGNORE_RUNNING_PROCESSES)) {",
+        "    warn \"Tip: Run 'scoop config ignore_running_processes true' to allow forced updates while $app is running.\"",
+        "}"
+    ],
+    "pre_uninstall": [
+        "$stopScript = if ($bucket) { \"$bucketsdir\\$bucket\\scripts\\stop-app.ps1\" } elseif ($install.url -and (Test-Path $install.url)) { Join-Path (Split-Path (Split-Path $install.url -Parent) -Parent) 'scripts\\stop-app.ps1' }",
+        "if ($stopScript -and (Test-Path $stopScript)) { & $stopScript -AppDir (Split-Path $dir -Parent) -AppName $app }"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/remove-bg/remove-bg-cli/releases/download/$version/removebg_cli_v$version_windows.zip"
+            }
+        }
+    }
+}

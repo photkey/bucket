@@ -1,0 +1,54 @@
+{
+    "version": "1.4.3",
+    "description": "Sideload apps onto your Apple devices with GUI and CLI, fast delta updates, and automatic Wi-Fi refresh.",
+    "homepage": "https://github.com/second-light/Sidelight",
+    "license": "GPL-3.0-only",
+    "notes": [
+        "Includes both the Sidelight GUI (Start Menu / 'Sidelight') and CLI ('sidelight-cli').",
+        "User data is stored in %APPDATA%\\Sidelight.",
+        "For forced updates while running, ensure 'scoop config ignore_running_processes true' is set."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": [
+                "https://github.com/second-light/Sidelight/releases/download/v1.4.3/Sidelight-windows-x86_64-portable.zip",
+                "https://github.com/second-light/Sidelight/releases/download/v1.4.3/sidelight-cli-windows-x86_64.exe#/sidelight-cli.exe"
+            ],
+            "hash": [
+                "c4c3a1284f78d9d6dbba726994a5cbcbb6f2e3026fbf7d9b00e91a2be0778532",
+                "c6af75e8a3ca9057e53f9030d5b4078a73fbebec161e77372e76fe8fd5a7dc7c"
+            ]
+        }
+    },
+    "extract_dir": "Sidelight-windows-x86_64-portable",
+    "bin": [
+        "Sidelight.exe",
+        "sidelight-cli.exe"
+    ],
+    "shortcuts": [
+        [
+            "Sidelight.exe",
+            "Sidelight"
+        ]
+    ],
+    "post_install": [
+        "if (-not (get_config IGNORE_RUNNING_PROCESSES)) {",
+        "    warn \"Tip: Run 'scoop config ignore_running_processes true' to allow forced updates while $app is running.\"",
+        "}"
+    ],
+    "pre_uninstall": [
+        "$stopScript = if ($bucket) { \"$bucketsdir\\$bucket\\scripts\\stop-app.ps1\" } elseif ($install.url -and (Test-Path $install.url)) { Join-Path (Split-Path (Split-Path $install.url -Parent) -Parent) 'scripts\\stop-app.ps1' }",
+        "if ($stopScript -and (Test-Path $stopScript)) { & $stopScript -AppDir (Split-Path $dir -Parent) -AppName $app }"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": [
+                    "https://github.com/second-light/Sidelight/releases/download/v$version/Sidelight-windows-x86_64-portable.zip",
+                    "https://github.com/second-light/Sidelight/releases/download/v$version/sidelight-cli-windows-x86_64.exe#/sidelight-cli.exe"
+                ]
+            }
+        }
+    }
+}
