@@ -36,7 +36,7 @@ scoop install photkey/removebg
 
 1. **先下载、后停机**：借助 `ignore_running_processes = true`，`scoop update` 会先下载新版本并校验 SHA256（下载或校验失败对当前运行中的应用零影响）。
 2. **统一停进程脚本**（`scripts/stop-app.ps1`）：在 `pre_uninstall` 阶段自动执行：
-   - 扫描可执行文件路径位于 `apps\<应用名>\`（包含 `current` 与具体版本目录）下的所有进程及其派生子进程；
+   - 仅扫描可执行文件路径位于 `apps\<应用名>\`（包含 `current` 与具体版本目录）下的应用自身进程，**绝不误杀通过文件管理器或启动器打开的其他外部程序**；
    - 自动追踪直接父级 Scoop shim 进程（`shims\*.exe`），并严格排除当前终端及祖先进程，避免误杀终端；
    - 对带窗口的 GUI 进程先发送关闭消息（`CloseMainWindow()`）等待最多 3 秒以保存状态，超时或无窗口进程再执行 `Stop-Process -Force`；
    - 等待所有目标进程与 shim 进程退出并释放文件句柄后，由 Scoop 顺利完成新版替换（更新后保持停止状态，不自动重启）。

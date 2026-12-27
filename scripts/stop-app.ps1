@@ -3,9 +3,9 @@
     Gracefully closes, then force-stops running processes locking a Scoop app directory.
 .DESCRIPTION
     Intended to be invoked from a Scoop manifest's pre_uninstall hook during updates or uninstalls.
-    Finds all processes executing from AppDir (including current/ and versioned subdirectories),
-    their descendant child processes, and any parent Scoop shim wrapper processes, while never
-    terminating the current PowerShell process or its ancestors.
+    Finds all processes executing from AppDir (including current/ and versioned subdirectories)
+    and any parent Scoop shim wrapper processes, while never terminating unrelated external apps
+    launched by the app (e.g., apps opened from a file explorer) or the current PowerShell ancestry.
 #>
 [CmdletBinding()]
 param(
@@ -86,39 +86,18 @@ function Get-TargetAndShimPids {
     )
 
     $byPid = @{}
-    $childrenByParent = @{}
     foreach ($proc in $AllProcesses) {
-        $procId = [int]$proc.ProcessId
-        $parentId = [int]$proc.ParentProcessId
-        $byPid[$procId] = $proc
-        if (-not $childrenByParent.ContainsKey($parentId)) {
-            $childrenByParent[$parentId] = New-Object 'System.Collections.Generic.List[int]'
-        }
-        $childrenByParent[$parentId].Add($procId)
+        $byPid[[int]$proc.ProcessId] = $proc
     }
 
+    # Match only processes whose executable resides inside AppDir so file managers,
+    # terminals, or launchers never kill unrelated user apps they spawned.
     $targetPids = New-Object 'System.Collections.Generic.HashSet[int]'
-    $queue = New-Object 'System.Collections.Generic.Queue[int]'
-
     foreach ($proc in $AllProcesses) {
         $procId = [int]$proc.ProcessId
         if ($ProtectedPids.Contains($procId)) { continue }
         if (Test-PathUnderDirectory -CandidatePath $proc.ExecutablePath -DirectoryPrefix $NormalizedAppDir) {
-            if ($targetPids.Add($procId)) {
-                $queue.Enqueue($procId)
-            }
-        }
-    }
-
-    # Include descendant processes spawned by app binaries (e.g., helper daemons/subprocesses).
-    while ($queue.Count -gt 0) {
-        $parentId = $queue.Dequeue()
-        if ($childrenByParent.ContainsKey($parentId)) {
-            foreach ($childId in $childrenByParent[$parentId]) {
-                if (-not $ProtectedPids.Contains($childId) -and $targetPids.Add($childId)) {
-                    $queue.Enqueue($childId)
-                }
-            }
+            [void]$targetPids.Add($procId)
         }
     }
 
