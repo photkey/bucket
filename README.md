@@ -15,11 +15,11 @@ scoop config ignore_running_processes true
 ### 2. 添加软件源并安装应用
 
 ```powershell
-scoop bucket add mybucket https://github.com/photkey/bucket
+scoop bucket add photkey https://github.com/photkey/bucket
 
-scoop install mybucket/cliproxyapi
-scoop install mybucket/sidelight
-scoop install mybucket/removebg
+scoop install photkey/cliproxyapi
+scoop install photkey/sidelight
+scoop install photkey/removebg
 ```
 
 ## 收录软件
