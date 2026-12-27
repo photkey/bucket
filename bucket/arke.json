@@ -1,0 +1,64 @@
+{
+    "version": "0.15.1",
+    "description": "基于 Rust 与 GPUI 打造的高性能 Windows 文件资源管理器，界面流畅、响应迅速、告别卡顿。",
+    "homepage": "https://github.com/Koimsurai/Arke",
+    "license": "AGPL-3.0-only",
+    "notes": [
+        "Arke 的配置与数据默认保存在：%APPDATA%\\Arke。",
+        "如需在应用运行中也能强制更新，请先执行：scoop config ignore_running_processes true"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.1/arke-0.15.1.exe#/arke.exe",
+            "hash": "abe23d5d836e31b0ac812c280d40ada60827bd49b9b0e19e9eea515c04f5513d"
+        },
+        "arm64": {
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.1/arke-0.15.1-arm64.exe#/arke.exe",
+            "hash": "d7a55d1cd007fef65afab351982077ffd9ecbd6dbbdac0a0ce124cd49d27b776"
+        }
+    },
+    "bin": "arke.exe",
+    "shortcuts": [
+        [
+            "arke.exe",
+            "Arke"
+        ]
+    ],
+    "post_install": [
+        "if (-not (get_config IGNORE_RUNNING_PROCESSES)) {",
+        "    warn \"提示：请运行 'scoop config ignore_running_processes true'，以支持在 $app 运行时自动关闭进程并强制更新。\"",
+        "}"
+    ],
+    "pre_uninstall": [
+        "$stopScript = if ($bucket) { \"$bucketsdir\\$bucket\\scripts\\stop-app.ps1\" } elseif ($install.url -and (Test-Path $install.url)) { Join-Path (Split-Path (Split-Path $install.url -Parent) -Parent) 'scripts\\stop-app.ps1' }",
+        "if ($stopScript -and (Test-Path $stopScript)) { & $stopScript -AppDir (Split-Path $dir -Parent) -AppName $app }",
+        "if ($cmd -eq 'uninstall') {",
+        "    $arkeArgs = @('--uninstall', '--quiet')",
+        "    $scope = if ($global) { ' --global' } else { '' }",
+        "    $retry = \"scoop uninstall arke$scope\"",
+        "    if ($purge) { $retry += ' --purge' } else { $arkeArgs += '--keep-settings' }",
+        "    $arke = Start-Process \"$dir\\arke.exe\" -ArgumentList $arkeArgs -Wait -PassThru",
+        "    if ($arke.ExitCode -ne 0) {",
+        "        warn 'Arke 未能完全清理已安装的系统组件（例如搜索服务，若取消了管理员权限提示）。'",
+        "        warn \"如需彻底清理，请先运行 'scoop install arke$scope'，再重新执行 '$retry'。\"",
+        "    }",
+        "}"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe#/arke.exe",
+                "hash": {
+                    "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe.sha256"
+                }
+            },
+            "arm64": {
+                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe#/arke.exe",
+                "hash": {
+                    "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe.sha256"
+                }
+            }
+        }
+    }
+}

@@ -17,6 +17,7 @@ scoop config ignore_running_processes true
 ```powershell
 scoop bucket add photkey https://github.com/photkey/bucket
 
+scoop install photkey/arke
 scoop install photkey/cliproxyapi
 scoop install photkey/sidelight
 scoop install photkey/removebg
@@ -26,6 +27,7 @@ scoop install photkey/removebg
 
 | 应用名称 | 简介 | 命令 / 入口 | 数据持久化 |
 | :--- | :--- | :--- | :--- |
+| **arke** | [Arke](https://github.com/Koimsurai/Arke)：基于 Rust 与 GPUI 打造的高性能 Windows 文件资源管理器，响应迅速不卡顿 | 开始菜单 `Arke`、`arke` | `%APPDATA%\Arke` |
 | **cliproxyapi** | [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI)：将多种 AI CLI 工具封装为兼容 OpenAI / Gemini / Claude / Codex 协议的本地 API 代理服务 | `cli-proxy-api` | `persist\cliproxyapi\config.yaml` |
 | **sidelight** | [Sidelight](https://github.com/second-light/Sidelight)：跨平台 Apple 设备侧载工具（合并 GUI 便携版与 CLI），支持增量秒级更新、Wi-Fi 自动续签且 Windows 免装 iTunes | 开始菜单 `Sidelight`、`Sidelight`、`sidelight-cli` | `%APPDATA%\Sidelight` |
 | **removebg** | [remove-bg-cli](https://github.com/remove-bg/remove-bg-cli)：remove.bg 官方命令行工具，用于批量自动去除图片背景 | `removebg` | 环境变量 `REMOVE_BG_API_KEY` |
