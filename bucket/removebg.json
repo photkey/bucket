@@ -1,11 +1,11 @@
 {
     "version": "3.0.0",
-    "description": "Command-line interface for removing image backgrounds with remove.bg.",
+    "description": "remove.bg 官方命令行工具，用于批量自动去除图片背景。",
     "homepage": "https://github.com/remove-bg/remove-bg-cli",
     "license": "MIT",
     "notes": [
-        "Set REMOVE_BG_API_KEY or pass --api-key <KEY> when running 'removebg'.",
-        "For forced updates while running, ensure 'scoop config ignore_running_processes true' is set."
+        "使用前请设置环境变量 REMOVE_BG_API_KEY，或在运行 removebg 时通过 --api-key <密钥> 传入 API Key。",
+        "如需在应用运行中也能强制更新，请先执行：scoop config ignore_running_processes true"
     ],
     "architecture": {
         "64bit": {
@@ -16,7 +16,7 @@
     "bin": "removebg.exe",
     "post_install": [
         "if (-not (get_config IGNORE_RUNNING_PROCESSES)) {",
-        "    warn \"Tip: Run 'scoop config ignore_running_processes true' to allow forced updates while $app is running.\"",
+        "    warn \"提示：请运行 'scoop config ignore_running_processes true'，以支持在 $app 运行时自动关闭进程并强制更新。\"",
         "}"
     ],
     "pre_uninstall": [

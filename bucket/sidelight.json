@@ -1,12 +1,12 @@
 {
     "version": "1.4.3",
-    "description": "Sideload apps onto your Apple devices with GUI and CLI, fast delta updates, and automatic Wi-Fi refresh.",
+    "description": "跨平台 Apple 设备应用侧载工具（包含图形界面与命令行），支持快速增量更新、Wi-Fi 自动续签且在 Windows 上无需安装 iTunes。",
     "homepage": "https://github.com/second-light/Sidelight",
     "license": "GPL-3.0-only",
     "notes": [
-        "Includes both the Sidelight GUI (Start Menu / 'Sidelight') and CLI ('sidelight-cli').",
-        "User data is stored in %APPDATA%\\Sidelight.",
-        "For forced updates while running, ensure 'scoop config ignore_running_processes true' is set."
+        "已同时包含图形界面程序（开始菜单 / Sidelight 命令）与命令行工具（sidelight-cli）。",
+        "应用配置与数据默认保存在：%APPDATA%\\Sidelight。",
+        "如需在应用运行中也能强制更新，请先执行：scoop config ignore_running_processes true"
     ],
     "architecture": {
         "64bit": {
@@ -33,7 +33,7 @@
     ],
     "post_install": [
         "if (-not (get_config IGNORE_RUNNING_PROCESSES)) {",
-        "    warn \"Tip: Run 'scoop config ignore_running_processes true' to allow forced updates while $app is running.\"",
+        "    warn \"提示：请运行 'scoop config ignore_running_processes true'，以支持在 $app 运行时自动关闭进程并强制更新。\"",
         "}"
     ],
     "pre_uninstall": [

@@ -1,12 +1,12 @@
 {
     "version": "8.1.38",
-    "description": "Wrap Gemini CLI, Antigravity, ChatGPT Codex, Claude Code, Grok Build as an OpenAI/Gemini/Claude/Codex compatible API service.",
+    "description": "将 Gemini CLI、Antigravity、ChatGPT Codex、Claude Code、Grok Build 等工具封装为兼容 OpenAI/Gemini/Claude/Codex 协议的本地 API 代理服务。",
     "homepage": "https://help.router-for.me",
     "license": "MIT",
     "notes": [
-        "cli-proxy-api shim uses \"$persist_dir\\config.yaml\" as the default config file.",
-        "To use a different config file, run: \"$dir\\cli-proxy-api.exe\" --config <NEW_CONFIG_FILE>",
-        "For forced updates while running, ensure 'scoop config ignore_running_processes true' is set."
+        "cli-proxy-api 命令默认使用持久化配置文件：\"$persist_dir\\config.yaml\"。",
+        "如需指定其他配置文件，请运行：\"$dir\\cli-proxy-api.exe\" --config <配置文件路径>",
+        "如需在应用运行中也能强制更新，请先执行：scoop config ignore_running_processes true"
     ],
     "architecture": {
         "64bit": {
@@ -33,7 +33,7 @@
     "persist": "config.yaml",
     "post_install": [
         "if (-not (get_config IGNORE_RUNNING_PROCESSES)) {",
-        "    warn \"Tip: Run 'scoop config ignore_running_processes true' to allow forced updates while $app is running.\"",
+        "    warn \"提示：请运行 'scoop config ignore_running_processes true'，以支持在 $app 运行时自动关闭进程并强制更新。\"",
         "}"
     ],
     "pre_uninstall": [
