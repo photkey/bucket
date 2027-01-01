@@ -1,5 +1,5 @@
 {
-    "version": "8.1.43",
+    "version": "8.2.0",
     "description": "将 Gemini CLI、Antigravity、ChatGPT Codex、Claude Code、Grok Build 等工具封装为兼容 OpenAI/Gemini/Claude/Codex 协议的本地 API 代理服务。",
     "homepage": "https://help.router-for.me",
     "license": "MIT",
@@ -10,12 +10,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.43/CLIProxyAPI_8.1.43_windows_amd64.zip",
-            "hash": "eb11a4fe5e6a969ba1ba62172f479fbb18eb77ecdbc5d05b9c1508f9abf03484"
+            "url": "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.2.0/CLIProxyAPI_8.2.0_windows_amd64.zip",
+            "hash": "d4969e180cdeb1465c5b560251190d7f22911436ccca30c015da98bd1c9c98c0"
         },
         "arm64": {
-            "url": "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.43/CLIProxyAPI_8.1.43_windows_aarch64.zip",
-            "hash": "aedb9f509fc3701454fc1f05f9354787b1c6760dbba77261e7cc9e4bbc9ba119"
+            "url": "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.2.0/CLIProxyAPI_8.2.0_windows_aarch64.zip",
+            "hash": "ac01c1979b46260c94469d32138f2436c2031b8c88780f8f7538bd93563c7e4c"
         }
     },
     "pre_install": [
