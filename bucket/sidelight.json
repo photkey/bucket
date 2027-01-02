@@ -1,5 +1,5 @@
 {
-    "version": "1.6.0",
+    "version": "1.6.2",
     "description": "跨平台 Apple 设备应用侧载工具（包含图形界面与命令行），支持快速增量更新、Wi-Fi 自动续签且在 Windows 上无需安装 iTunes。",
     "homepage": "https://github.com/second-light/Sidelight",
     "license": "GPL-3.0-only",
@@ -11,12 +11,12 @@
     "architecture": {
         "64bit": {
             "url": [
-                "https://github.com/second-light/Sidelight/releases/download/v1.6.0/Sidelight-windows-x86_64-portable.zip",
-                "https://github.com/second-light/Sidelight/releases/download/v1.6.0/sidelight-cli-windows-x86_64.exe#/sidelight-cli.exe"
+                "https://github.com/second-light/Sidelight/releases/download/v1.6.2/Sidelight-windows-x86_64-portable.zip",
+                "https://github.com/second-light/Sidelight/releases/download/v1.6.2/sidelight-cli-windows-x86_64.exe#/sidelight-cli.exe"
             ],
             "hash": [
-                "7e3e919b978b01bc66568303ad795ee3c90d80056dfbbacdf6857c2d70f88b06",
-                "ca4deb772c8ceaf8da5bb6fcdd925113558fda2c9b2e9bad8baab60b413a15c3"
+                "bdf1889aa60a9e9202ebc363f2d605a2ef5f40830ea96fda37579d96dbe7a828",
+                "1c3785077edd24d8851cce9836141356f620ff601c400e037c9a7d91d2b0763d"
             ]
         }
     },
